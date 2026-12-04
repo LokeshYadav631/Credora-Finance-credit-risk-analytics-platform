@@ -1,0 +1,280 @@
+table fact_applications
+
+	measure 'Total Applications' = COUNTROWS(fact_applications)
+		formatString: #,0
+
+	measure 'Approved Applications' = CALCULATE(COUNTROWS(fact_applications), fact_applications[approval_status] = "Approved")
+		formatString: #,0
+
+	measure 'Approval Rate' = DIVIDE(CALCULATE(COUNTROWS(fact_applications), fact_applications[approval_status] = "Approved"), CALCULATE(COUNTROWS(fact_applications), fact_applications[approval_status] <> "Under Review"))
+		formatString: 0.0%
+
+	measure 'Disbursed Loans' = SUM(fact_applications[disbursed_flag])
+		formatString: #,0
+
+	measure 'Disbursed Amount (Rs Cr)' = DIVIDE(SUM(fact_applications[disbursed_amount]), 10000000)
+		formatString: #,0.0
+
+	measure 'Default Rate' = DIVIDE(SUM(fact_applications[loan_default]), COUNTROWS(FILTER(fact_applications, NOT ISBLANK(fact_applications[loan_default]))))
+		formatString: 0.0%
+
+	measure Defaults = SUM(fact_applications[loan_default])
+		formatString: #,0
+
+	measure 'Defaulted Amount (Rs Cr)' = DIVIDE(SUM(fact_applications[defaulted_amount]), 10000000)
+		formatString: #,0.0
+
+	measure 'Avg Risk Score' = AVERAGE(fact_applications[risk_score])
+		formatString: 0.0
+
+	measure 'High Risk Applications' = CALCULATE(COUNTROWS(fact_applications), fact_applications[risk_category] = "High Risk")
+		formatString: #,0
+
+	measure 'High Risk App Share' = DIVIDE([High Risk Applications], [Total Applications])
+		formatString: 0.0%
+
+	measure 'Expected Loss Proxy (Rs Cr)' = DIVIDE(SUM(fact_applications[expected_loss_proxy]), 10000000)
+		formatString: #,0.00
+
+	measure 'Portfolio Default Rate' = CALCULATE([Default Rate], REMOVEFILTERS(fact_applications), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_risk_band), REMOVEFILTERS(dim_customer))
+		formatString: 0.0%
+
+	measure 'Default Rate Lift' = DIVIDE([Default Rate], [Portfolio Default Rate])
+		formatString: 0.00"x"
+
+	measure 'Avg Loan Amount (Rs L)' = DIVIDE(AVERAGE(fact_applications[requested_amount]), 100000)
+		formatString: #,0.0
+
+	column application_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: application_id
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column application_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		summarizeBy: none
+		sourceColumn: application_date
+
+	column application_month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: application_month
+
+	column loan_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: loan_type
+
+	column requested_amount
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: requested_amount
+
+	column approval_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: approval_status
+
+	column approved_amount
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: approved_amount
+
+	column disbursed_flag
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: disbursed_flag
+
+	column loan_default
+		dataType: double
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: loan_default
+
+	column state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	column city
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city
+
+	column p_default
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: p_default
+
+	column risk_score
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: risk_score
+
+	column risk_category
+		dataType: string
+		summarizeBy: none
+		sortByColumn: band_order
+		sourceColumn: risk_category
+
+	column credit_score
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: credit_score
+
+	column debt_to_income_ratio
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: debt_to_income_ratio
+
+	column employment_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: employment_type
+
+	column interest_rate
+		dataType: double
+		summarizeBy: none
+		sourceColumn: interest_rate
+
+	column loan_term_months
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: loan_term_months
+
+	column applicant_monthly_income
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: applicant_monthly_income
+
+	column existing_emi
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: existing_emi
+
+	column collateral_flag
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: collateral_flag
+
+	column loan_purpose
+		dataType: string
+		summarizeBy: none
+		sourceColumn: loan_purpose
+
+	column decision_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		summarizeBy: none
+		sourceColumn: decision_date
+
+	column credit_utilization_ratio
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: credit_utilization_ratio
+
+	column num_late_payments_30d
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: num_late_payments_30d
+
+	column num_defaults_prior
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: num_defaults_prior
+
+	column annual_income
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: annual_income
+
+	column credit_band
+		dataType: string
+		summarizeBy: none
+		sortByColumn: credit_band_order
+		sourceColumn: credit_band
+
+	column income_band
+		dataType: string
+		summarizeBy: none
+		sortByColumn: income_band_order
+		sourceColumn: income_band
+
+	column score_bucket
+		dataType: string
+		summarizeBy: none
+		sortByColumn: score_bucket_start
+		sourceColumn: score_bucket
+
+	column is_approved
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_approved
+
+	column is_decided
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_decided
+
+	column disbursed_amount
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: disbursed_amount
+
+	column defaulted_amount
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: defaulted_amount
+
+	column expected_loss_proxy
+		dataType: double
+		summarizeBy: none
+		sourceColumn: expected_loss_proxy
+
+	column band_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: band_order
+
+	column credit_band_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: credit_band_order
+
+	column income_band_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: income_band_order
+
+	column score_bucket_start
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: score_bucket_start
+
+	partition fact_applications = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_applications.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"application_id", type text}, {"customer_id", type text}, {"application_date", type date}, {"application_month", type text}, {"loan_type", type text}, {"requested_amount", Int64.Type}, {"approval_status", type text}, {"approved_amount", Int64.Type}, {"disbursed_flag", Int64.Type}, {"loan_default", type number}, {"state", type text}, {"city", type text}, {"p_default", type number}, {"risk_score", Int64.Type}, {"risk_category", type text}, {"credit_score", Int64.Type}, {"debt_to_income_ratio", type number}, {"employment_type", type text}, {"interest_rate", type number}, {"loan_term_months", Int64.Type}, {"applicant_monthly_income", Int64.Type}, {"existing_emi", Int64.Type}, {"collateral_flag", Int64.Type}, {"loan_purpose", type text}, {"decision_date", type date}, {"credit_utilization_ratio", type number}, {"num_late_payments_30d", Int64.Type}, {"num_defaults_prior", Int64.Type}, {"annual_income", Int64.Type}, {"credit_band", type text}, {"income_band", type text}, {"score_bucket", type text}, {"is_approved", Int64.Type}, {"is_decided", Int64.Type}, {"disbursed_amount", Int64.Type}, {"defaulted_amount", Int64.Type}, {"expected_loss_proxy", type number}, {"band_order", Int64.Type}, {"credit_band_order", Int64.Type}, {"income_band_order", Int64.Type}, {"score_bucket_start", Int64.Type}}, "en-US")
+				in
+				    Typed
+

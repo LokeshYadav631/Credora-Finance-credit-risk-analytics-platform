@@ -1,0 +1,4 @@
+risk_category,band_order,score_range,band_color,underwriting_action
+Low Risk,1,0-20,#2E9E5B,Standard / fast-track review
+Medium Risk,2,21-30,#F2A93B,Standard manual underwriting
+High Risk,3,31-100,#D64545,Refer to senior underwriter

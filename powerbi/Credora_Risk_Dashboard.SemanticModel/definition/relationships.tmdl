@@ -1,0 +1,15 @@
+relationship 2c1ca56fec0c0c7c4358
+	fromColumn: fact_applications.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship 45c020f26d7dd295a2fe
+	fromColumn: fact_applications.application_date
+	toColumn: dim_date.date
+
+relationship 38391b649d7abcb81361
+	fromColumn: fact_applications.risk_category
+	toColumn: dim_risk_band.risk_category
+
+relationship 5ec06334457e5d8df834
+	fromColumn: customer_drivers.customer_id
+	toColumn: dim_customer.customer_id

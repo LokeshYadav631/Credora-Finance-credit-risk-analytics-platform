@@ -1,0 +1,284 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "b163dd6a1ba2196a5d35",
+  "position": {
+    "x": 16,
+    "y": 268,
+    "z": 5000,
+    "width": 760,
+    "height": 220,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fairness_audit"
+                    }
+                  },
+                  "Property": "dimension"
+                }
+              },
+              "queryRef": "fairness_audit.dimension",
+              "nativeQueryRef": "dimension",
+              "displayName": "Dimension"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fairness_audit"
+                    }
+                  },
+                  "Property": "group"
+                }
+              },
+              "queryRef": "fairness_audit.group",
+              "nativeQueryRef": "group",
+              "displayName": "Group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fairness_audit"
+                    }
+                  },
+                  "Property": "approval_rate_pct"
+                }
+              },
+              "queryRef": "fairness_audit.approval_rate_pct",
+              "nativeQueryRef": "approval_rate_pct",
+              "displayName": "Approval %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fairness_audit"
+                    }
+                  },
+                  "Property": "actual_default_pct"
+                }
+              },
+              "queryRef": "fairness_audit.actual_default_pct",
+              "nativeQueryRef": "actual_default_pct",
+              "displayName": "Default %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fairness_audit"
+                    }
+                  },
+                  "Property": "high_risk_flag_pct"
+                }
+              },
+              "queryRef": "fairness_audit.high_risk_flag_pct",
+              "nativeQueryRef": "high_risk_flag_pct",
+              "displayName": "High-risk flag %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fairness_audit"
+                    }
+                  },
+                  "Property": "fpr_pct"
+                }
+              },
+              "queryRef": "fairness_audit.fpr_pct",
+              "nativeQueryRef": "fpr_pct",
+              "displayName": "False-positive %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fairness_audit"
+                    }
+                  },
+                  "Property": "fnr_pct"
+                }
+              },
+              "queryRef": "fairness_audit.fnr_pct",
+              "nativeQueryRef": "fnr_pct",
+              "displayName": "False-negative %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fairness_audit"
+                  }
+                },
+                "Property": "group"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fairness audit: approval and error rates (%) by gender and age band'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F4E79'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9DEE5'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

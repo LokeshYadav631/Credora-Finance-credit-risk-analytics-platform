@@ -1,0 +1,27 @@
+table customer_drivers
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column driver_rank
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: driver_rank
+
+	column driver_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: driver_label
+
+	partition customer_drivers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "customer_drivers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_id", type text}, {"driver_rank", Int64.Type}, {"driver_label", type text}}, "en-US")
+				in
+				    Typed
+

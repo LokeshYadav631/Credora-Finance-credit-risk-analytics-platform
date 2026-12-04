@@ -1,0 +1,24 @@
+[tool.ruff]
+line-length = 125
+target-version = "py312"
+exclude = ["venv", ".venv", "outputs", "tools", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F"]
+ignore = ["E402", "E501", "E701", "E702", "E731"]
+
+[tool.black]
+line-length = 125
+target-version = ["py312"]
+extend-exclude = '''
+/(
+  venv
+  | \.venv
+  | outputs
+  | tools
+)/
+'''
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

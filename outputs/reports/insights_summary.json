@@ -1,0 +1,33 @@
+{
+  "base_default_rate_pct": 23.42,
+  "bands": {
+    "low_max": 20,
+    "medium_max": 30
+  },
+  "approved_high_risk_pct": 23.6,
+  "rejected_low_risk_pct_modelled": 9.1,
+  "under_review_by_band": {
+    "High Risk": {
+      "applications": 103,
+      "requested_cr": 33.29
+    },
+    "Low Risk": {
+      "applications": 43,
+      "requested_cr": 6.47
+    },
+    "Medium Risk": {
+      "applications": 27,
+      "requested_cr": 5.91
+    }
+  },
+  "monthly_default_first12_vs_last12": [
+    23.5,
+    23.0
+  ],
+  "portfolio": {
+    "disbursed_loans": 3403,
+    "disbursed_value_cr": 441.2,
+    "defaulted_value_cr": 130.9,
+    "defaulted_value_share_pct": 29.7
+  }
+}

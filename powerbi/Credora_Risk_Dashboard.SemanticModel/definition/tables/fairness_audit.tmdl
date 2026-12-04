@@ -1,0 +1,76 @@
+table fairness_audit
+
+	column dimension
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dimension
+
+	column group
+		dataType: string
+		summarizeBy: none
+		sortByColumn: group_order
+		sourceColumn: group
+
+	column approval_rate_pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: approval_rate_pct
+
+	column loans
+		dataType: double
+		summarizeBy: none
+		sourceColumn: loans
+
+	column actual_default_pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: actual_default_pct
+
+	column avg_score
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: avg_score
+
+	column high_risk_flag_pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: high_risk_flag_pct
+
+	column fpr_pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: fpr_pct
+
+	column fnr_pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: fnr_pct
+
+	column recall_pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: recall_pct
+
+	column group_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: group_order
+
+	partition fairness_audit = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fairness_audit.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"dimension", type text}, {"group", type text}, {"approval_rate_pct", type number}, {"loans", type number}, {"actual_default_pct", type number}, {"avg_score", type number}, {"high_risk_flag_pct", type number}, {"fpr_pct", type number}, {"fnr_pct", type number}, {"recall_pct", type number}, {"group_order", Int64.Type}}, "en-US")
+				in
+				    Typed
+

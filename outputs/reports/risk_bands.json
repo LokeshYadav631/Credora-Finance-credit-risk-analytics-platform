@@ -1,0 +1,11 @@
+{
+  "bands": {
+    "low_max": 20,
+    "medium_max": 30
+  },
+  "champion": "Logistic Regression",
+  "prd_default_bands": [
+    33,
+    66
+  ]
+}

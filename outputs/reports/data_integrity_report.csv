@@ -1,0 +1,14 @@
+check,value
+rows in customers,5000
+rows in credit_history,5000
+rows in loan_applications,7500
+rows in transactions,40079
+orphan customer_id in credit_history,0
+orphan customer_id in loan_applications,0
+orphan customer_id in transactions,0
+PRAGMA foreign_key_check violations,0
+customers without bureau record,0
+disbursed loans missing target,0
+non-disbursed loans with a target,0
+"decision_date NULL (Under Review, expected)",173
+duplicate transaction_id,0

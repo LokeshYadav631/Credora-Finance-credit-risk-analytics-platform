@@ -1,0 +1,29 @@
+{
+  "champion": "Logistic Regression",
+  "best_params": {
+    "Logistic Regression": {
+      "clf__C": 0.003
+    },
+    "Decision Tree": {
+      "clf__min_samples_leaf": 120,
+      "clf__max_depth": 6
+    },
+    "Random Forest": {
+      "clf__min_samples_leaf": 40,
+      "clf__max_features": 0.3,
+      "clf__max_depth": 6
+    },
+    "XGBoost": {
+      "clf__subsample": 0.7,
+      "clf__reg_lambda": 10,
+      "clf__n_estimators": 150,
+      "clf__min_child_weight": 1,
+      "clf__max_depth": 2,
+      "clf__learning_rate": 0.03,
+      "clf__colsample_bytree": 0.5
+    }
+  },
+  "boosting_backend": "XGBoost",
+  "n_train": 2721,
+  "n_test": 682
+}

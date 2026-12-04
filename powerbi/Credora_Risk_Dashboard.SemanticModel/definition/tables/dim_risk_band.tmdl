@@ -1,0 +1,39 @@
+table dim_risk_band
+
+	column risk_category
+		dataType: string
+		summarizeBy: none
+		sortByColumn: band_order
+		sourceColumn: risk_category
+
+	column band_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: band_order
+
+	column score_range
+		dataType: string
+		summarizeBy: none
+		sourceColumn: score_range
+
+	column band_color
+		dataType: string
+		summarizeBy: none
+		sourceColumn: band_color
+
+	column underwriting_action
+		dataType: string
+		summarizeBy: none
+		sourceColumn: underwriting_action
+
+	partition dim_risk_band = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_risk_band.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"risk_category", type text}, {"band_order", Int64.Type}, {"score_range", type text}, {"band_color", type text}, {"underwriting_action", type text}}, "en-US")
+				in
+				    Typed
+

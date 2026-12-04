@@ -1,0 +1,4 @@
+risk_category,loans,defaults,default_rate_pct,disbursed_value_cr,share_of_loans_pct,share_of_defaults_pct,lift_vs_portfolio
+Low Risk,1811,204.0,11.26,178.39,53.2,25.6,0.48
+Medium Risk,788,214.0,27.16,94.08,23.2,26.9,1.16
+High Risk,804,379.0,47.14,168.76,23.6,47.6,2.01

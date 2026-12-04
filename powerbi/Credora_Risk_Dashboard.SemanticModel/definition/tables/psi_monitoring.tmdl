@@ -1,0 +1,50 @@
+table psi_monitoring
+
+	column feature
+		dataType: string
+		summarizeBy: none
+		sourceColumn: feature
+
+	column baseline_n
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: baseline_n
+
+	column recent_n
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: recent_n
+
+	column baseline_mean
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: baseline_mean
+
+	column recent_mean
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: recent_mean
+
+	column psi
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: psi
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	partition psi_monitoring = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "psi_monitoring.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"feature", type text}, {"baseline_n", Int64.Type}, {"recent_n", Int64.Type}, {"baseline_mean", type number}, {"recent_mean", type number}, {"psi", type number}, {"status", type text}}, "en-US")
+				in
+				    Typed
+

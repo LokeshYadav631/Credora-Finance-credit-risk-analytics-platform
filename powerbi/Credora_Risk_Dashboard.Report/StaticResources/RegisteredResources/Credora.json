@@ -1,0 +1,36 @@
+{
+  "name": "Credora",
+  "dataColors": [
+    "#1F4E79",
+    "#2E9E5B",
+    "#F2A93B",
+    "#D64545",
+    "#4A90C2",
+    "#8E6BBF",
+    "#5B6770",
+    "#2BB3A3"
+  ],
+  "good": "#2E9E5B",
+  "neutral": "#F2A93B",
+  "bad": "#D64545",
+  "background": "#FFFFFF",
+  "foreground": "#1B1B1B",
+  "tableAccent": "#1F4E79",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1F4E79",
+      "fontSize": 12
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#3A3A3A",
+      "fontSize": 9
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1F4E79",
+      "fontSize": 22
+    }
+  }
+}

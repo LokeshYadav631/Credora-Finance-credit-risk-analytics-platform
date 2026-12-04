@@ -1,0 +1,17 @@
+# Virtual environments & caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Regenerable SQLite database & archive backups
+outputs/credora_risk.db
+*.zip
+
+# IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db

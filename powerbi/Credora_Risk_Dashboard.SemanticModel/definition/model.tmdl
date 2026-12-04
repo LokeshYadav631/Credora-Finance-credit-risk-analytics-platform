@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table fact_applications
+ref table dim_customer
+ref table customer_drivers
+ref table dim_date
+ref table dim_risk_band
+ref table model_comparison
+ref table profit_sensitivity
+ref table fairness_audit
+ref table psi_monitoring
+ref table feature_importance

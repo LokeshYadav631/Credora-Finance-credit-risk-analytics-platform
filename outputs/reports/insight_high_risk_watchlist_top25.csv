@@ -1,0 +1,26 @@
+customer_id,state,employment_type,credit_score,debt_to_income_ratio,risk_score,top_risk_drivers
+CUST102637,Gujarat,Unemployed,426,3.0,100,txn inflow outflow ratio; credit score x dti; debt to income ratio
+CUST100103,West Bengal,Unemployed,395,3.0,99,credit score x dti; debt to income ratio; has bankruptcy
+CUST100002,Karnataka,Unemployed,429,3.0,99,credit score x dti; debt to income ratio; has bankruptcy
+CUST100205,Delhi,Unemployed,407,3.0,98,credit score x dti; debt to income ratio; credit score
+CUST103038,Telangana,Retired,502,3.0,98,credit score x dti; debt to income ratio; credit score
+CUST102145,Uttar Pradesh,Unemployed,456,3.0,98,credit score x dti; debt to income ratio; has bankruptcy
+CUST104504,Maharashtra,Retired,530,3.0,98,credit score x dti; debt to income ratio; num defaults prior
+CUST102092,Uttar Pradesh,Unemployed,461,3.0,98,credit score x dti; debt to income ratio; credit score
+CUST100951,Chandigarh,Unemployed,364,3.0,98,credit score x dti; num defaults prior; credit score
+CUST103248,Rajasthan,Unemployed,445,2.693,98,credit score x dti; bankruptcies; has bankruptcy
+CUST103034,West Bengal,Unemployed,362,3.0,98,credit score x dti; credit score; debt to income ratio
+CUST102747,West Bengal,Self-Employed,531,3.0,97,credit score x dti; debt to income ratio; requested amount
+CUST102586,Tamil Nadu,Business Owner,480,3.0,97,credit score x dti; debt to income ratio; num defaults prior
+CUST102615,Maharashtra,Unemployed,355,2.725,97,credit score x dti; credit score; num defaults prior
+CUST101256,Uttar Pradesh,Unemployed,418,3.0,97,credit score x dti; debt to income ratio; num defaults prior
+CUST102391,Kerala,Unemployed,474,3.0,97,credit score x dti; debt to income ratio; credit score
+CUST102974,Delhi,Unemployed,465,3.0,97,credit score x dti; debt to income ratio; credit score
+CUST103647,Maharashtra,Retired,389,3.0,97,credit score x dti; debt to income ratio; credit score
+CUST101006,Madhya Pradesh,Unemployed,352,3.0,97,credit score x dti; credit score; debt to income ratio
+CUST100581,Karnataka,Retired,391,3.0,97,credit score x dti; debt to income ratio; credit score
+CUST104578,Karnataka,Unemployed,532,3.0,97,credit score x dti; debt to income ratio; num defaults prior
+CUST104612,Delhi,Salaried,471,3.0,96,credit score x dti; debt to income ratio; num defaults prior
+CUST100967,Tamil Nadu,Salaried,464,3.0,96,credit score x dti; debt to income ratio; credit score
+CUST102866,Gujarat,Unemployed,425,3.0,96,credit score x dti; debt to income ratio; credit score
+CUST102405,Madhya Pradesh,Unemployed,412,3.0,96,credit score x dti; debt to income ratio; credit score

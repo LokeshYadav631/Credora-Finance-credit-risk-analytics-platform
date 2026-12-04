@@ -1,0 +1,46 @@
+table profit_sensitivity
+
+	column assumed_margin
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: assumed_margin
+
+	column assumed_lgd
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: assumed_lgd
+
+	column optimal_cutoff_units
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: optimal_cutoff_units
+
+	column max_profit_units
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: none
+		sourceColumn: max_profit_units
+
+	column optimal_cutoff_value
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: optimal_cutoff_value
+
+	column max_profit_cr
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: max_profit_cr
+
+	partition profit_sensitivity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "profit_sensitivity.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"assumed_margin", type number}, {"assumed_lgd", type number}, {"optimal_cutoff_units", Int64.Type}, {"max_profit_units", type number}, {"optimal_cutoff_value", Int64.Type}, {"max_profit_cr", type number}}, "en-US")
+				in
+				    Typed
+

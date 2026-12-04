@@ -1,0 +1,19 @@
+{
+  "champion": "Logistic Regression",
+  "test_auc": 0.7218271072796936,
+  "test_auc_95ci": [
+    0.6785507679337025,
+    0.7656627049056983
+  ],
+  "meets_prd_auc_0.80": false,
+  "shap": "SHAP summary saved",
+  "cv_auc_all_models": {
+    "Logistic Regression": 0.739,
+    "Decision Tree": 0.7229,
+    "Random Forest": 0.7359,
+    "XGBoost": 0.7361
+  },
+  "n_test": 682,
+  "test_defaulters": 160,
+  "profit_optimal_cutoff_12m_60lgd": 15
+}

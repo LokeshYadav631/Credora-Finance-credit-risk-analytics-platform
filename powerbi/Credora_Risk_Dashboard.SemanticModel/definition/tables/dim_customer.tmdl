@@ -1,0 +1,194 @@
+table dim_customer
+
+	measure Customers = COUNTROWS(dim_customer)
+		formatString: #,0
+
+	measure 'High Risk Customers' = CALCULATE(COUNTROWS(dim_customer), dim_customer[risk_category] = "High Risk")
+		formatString: #,0
+
+	measure 'High Risk Share' = DIVIDE([High Risk Customers], [Customers])
+		formatString: 0.0%
+
+	measure 'Avg Customer Score' = AVERAGE(dim_customer[risk_score])
+		formatString: 0.0
+
+	measure 'Selected Customer Score' = MAX(dim_customer[risk_score])
+		formatString: 0
+
+	measure 'Selected Customer PD' = MAX(dim_customer[p_default])
+		formatString: 0.0%
+
+	measure 'Selected Customer' = IF(HASONEVALUE(dim_customer[customer_id]), VALUES(dim_customer[customer_id]), "All customers")
+
+	measure 'Selected Customer Band' = IF(HASONEVALUE(dim_customer[customer_id]), VALUES(dim_customer[risk_category]), "-")
+
+	measure 'Selected Customer Action' = IF(HASONEVALUE(dim_customer[customer_id]), VALUES(dim_customer[recommended_action]), "-")
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column application_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: application_id
+
+	column score_basis
+		dataType: string
+		summarizeBy: none
+		sourceColumn: score_basis
+
+	column p_default
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: p_default
+
+	column risk_score
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: risk_score
+
+	column risk_category
+		dataType: string
+		summarizeBy: none
+		sortByColumn: band_order
+		sourceColumn: risk_category
+
+	column top_risk_drivers
+		dataType: string
+		summarizeBy: none
+		sourceColumn: top_risk_drivers
+
+	column city
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city
+
+	column state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	column employment_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: employment_type
+
+	column annual_income
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: annual_income
+
+	column credit_score
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: credit_score
+
+	column credit_utilization_ratio
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: credit_utilization_ratio
+
+	column debt_to_income_ratio
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: debt_to_income_ratio
+
+	column num_late_payments_30d
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: num_late_payments_30d
+
+	column num_defaults_prior
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: num_defaults_prior
+
+	column loan_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: loan_type
+
+	column requested_amount
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: requested_amount
+
+	column age_band
+		dataType: string
+		summarizeBy: none
+		sortByColumn: age_band_order
+		sourceColumn: age_band
+
+	column credit_band
+		dataType: string
+		summarizeBy: none
+		sortByColumn: credit_band_order
+		sourceColumn: credit_band
+
+	column income_band
+		dataType: string
+		summarizeBy: none
+		sortByColumn: income_band_order
+		sourceColumn: income_band
+
+	column band_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: band_order
+
+	column credit_band_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: credit_band_order
+
+	column income_band_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: income_band_order
+
+	column age_band_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: age_band_order
+
+	column risk_rank
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: risk_rank
+
+	column num_applications
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: num_applications
+
+	column num_defaults_observed
+		dataType: double
+		summarizeBy: none
+		sourceColumn: num_defaults_observed
+
+	column recommended_action
+		dataType: string
+		summarizeBy: none
+		sourceColumn: recommended_action
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_customer.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_id", type text}, {"application_id", type text}, {"score_basis", type text}, {"p_default", type number}, {"risk_score", Int64.Type}, {"risk_category", type text}, {"top_risk_drivers", type text}, {"city", type text}, {"state", type text}, {"employment_type", type text}, {"annual_income", Int64.Type}, {"credit_score", Int64.Type}, {"credit_utilization_ratio", type number}, {"debt_to_income_ratio", type number}, {"num_late_payments_30d", Int64.Type}, {"num_defaults_prior", Int64.Type}, {"loan_type", type text}, {"requested_amount", type number}, {"age_band", type text}, {"credit_band", type text}, {"income_band", type text}, {"band_order", Int64.Type}, {"credit_band_order", Int64.Type}, {"income_band_order", Int64.Type}, {"age_band_order", Int64.Type}, {"risk_rank", Int64.Type}, {"num_applications", Int64.Type}, {"num_defaults_observed", type number}, {"recommended_action", type text}}, "en-US")
+				in
+				    Typed
+

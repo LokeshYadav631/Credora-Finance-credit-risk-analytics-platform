@@ -1,0 +1,76 @@
+table model_comparison
+
+	column model
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model
+
+	column cv_roc_auc
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: cv_roc_auc
+
+	column test_roc_auc
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: test_roc_auc
+
+	column test_pr_auc
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: test_pr_auc
+
+	column accuracy_tuned
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: accuracy_tuned
+
+	column precision_tuned
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: precision_tuned
+
+	column recall_tuned
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: recall_tuned
+
+	column f1_tuned
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: f1_tuned
+
+	column champion
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: champion
+
+	column temporal_test_roc_auc
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: temporal_test_roc_auc
+
+	column temporal_test_pr_auc
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: temporal_test_pr_auc
+
+	partition model_comparison = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "model_comparison.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"model", type text}, {"cv_roc_auc", type number}, {"test_roc_auc", type number}, {"test_pr_auc", type number}, {"accuracy_tuned", type number}, {"precision_tuned", type number}, {"recall_tuned", type number}, {"f1_tuned", type number}, {"champion", Int64.Type}, {"temporal_test_roc_auc", type number}, {"temporal_test_pr_auc", type number}}, "en-US")
+				in
+				    Typed
+
