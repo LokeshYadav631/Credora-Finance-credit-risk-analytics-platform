@@ -1,0 +1,6 @@
+# Development / quality tooling (not needed to run the dashboard)
+-r requirements.txt
+pytest>=8.0
+ruff>=0.6
+black>=24.0
+mlflow>=2.14        # optional experiment tracking -> mlflow.db (mlflow ui --backend-store-uri sqlite:///mlflow.db)

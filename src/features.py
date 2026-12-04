@@ -100,9 +100,15 @@ def build_master(raw: dict | None = None) -> pd.DataFrame:
     return df.replace([np.inf, -np.inf], np.nan)
 
 
-def model_columns(df: pd.DataFrame) -> tuple[list, list]:
-    """Return (numeric_features, categorical_features) after dropping IDs, PII, target and leakage."""
+def model_columns(df: pd.DataFrame, exclude_age: bool | None = None) -> tuple[list, list]:
+    """Return (numeric_features, categorical_features) after dropping IDs, PII, target and leakage.
+    `age` is dropped too unless exclude_age=False (see config.EXCLUDE_AGE_FROM_MODEL)."""
+    from src import config as C
+
+    exclude_age = C.EXCLUDE_AGE_FROM_MODEL if exclude_age is None else exclude_age
     drop = set(ID_COLS + LEAKAGE_COLS + PII_COLS + [TARGET, "application_month", "new_emi_est"])
+    if exclude_age:
+        drop.add("age")
     cats = [c for c in CATEGORICAL if c in df.columns]
     nums = [c for c in df.select_dtypes("number").columns if c not in drop]
     return nums, cats

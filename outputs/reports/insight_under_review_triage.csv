@@ -28,37 +28,37 @@ APP806194,CUST100332,Business,5945000,79,High Risk,credit score x dti; debt to i
 APP804289,CUST100514,Education,3264000,78,High Risk,credit score x dti; debt to income ratio; credit score
 APP805613,CUST104915,Education,3665000,78,High Risk,credit score x dti; debt to income ratio; credit score
 APP802600,CUST101544,Personal,479000,78,High Risk,credit score x dti; debt to income ratio; credit score
-APP802622,CUST102160,Personal,1169000,76,High Risk,debt to income ratio; credit score x dti; num late payments 30d
+APP802622,CUST102160,Personal,1169000,77,High Risk,debt to income ratio; credit score x dti; num late payments 30d
 APP801847,CUST100812,Home,10054000,76,High Risk,debt to income ratio; credit score x dti; requested amount
 APP802742,CUST100679,Home,8165000,73,High Risk,debt to income ratio; credit score x dti; requested amount
 APP805726,CUST104565,Gold,570000,73,High Risk,debt to income ratio; credit score x dti; credit score
 APP800202,CUST104327,Home,3701000,73,High Risk,credit score x dti; debt to income ratio; credit score
 APP800489,CUST102673,Home,4465000,72,High Risk,debt to income ratio; credit score x dti; num late payments 30d
 APP804690,CUST103348,Home,4056000,72,High Risk,credit score x dti; debt to income ratio; repayment history score
-APP802478,CUST102937,Education,3033000,72,High Risk,debt to income ratio; credit score x dti; num late payments 30d
 APP806872,CUST102745,Personal,1105000,71,High Risk,credit score x dti; credit score; num defaults prior
-APP805660,CUST104309,Business,3083000,68,High Risk,debt to income ratio; credit score x dti; num open accounts
+APP802478,CUST102937,Education,3033000,71,High Risk,debt to income ratio; credit score x dti; num late payments 30d
+APP804118,CUST103388,Personal,1466000,69,High Risk,debt to income ratio; credit score x dti; num late payments 30d
 APP805939,CUST102865,Education,1121000,68,High Risk,credit score x dti; debt to income ratio; credit score
-APP804118,CUST103388,Personal,1466000,68,High Risk,debt to income ratio; credit score x dti; num late payments 30d
-APP806909,CUST101373,Personal,1003000,68,High Risk,credit score x dti; debt to income ratio; credit score
+APP805660,CUST104309,Business,3083000,68,High Risk,debt to income ratio; credit score x dti; num open accounts
+APP806909,CUST101373,Personal,1003000,68,High Risk,debt to income ratio; credit score x dti; credit score
 APP803079,CUST102607,Auto,2254000,66,High Risk,debt to income ratio; credit score x dti; loan term months
 APP806935,CUST103993,Auto,738000,66,High Risk,credit score; income stability; credit score x dti
-APP806942,CUST100042,Home,5489000,64,High Risk,debt to income ratio; credit score x dti; requested amount
+APP806942,CUST100042,Home,5489000,65,High Risk,debt to income ratio; credit score x dti; requested amount
 APP801223,CUST104105,Home,7495000,63,High Risk,debt to income ratio; credit score x dti; requested amount
 APP807137,CUST104332,Personal,834000,62,High Risk,debt to income ratio; credit score x dti; loan term months
+APP800080,CUST102322,Business,2970000,61,High Risk,debt to income ratio; credit score x dti; loan term months
 APP802637,CUST104241,Personal,776000,61,High Risk,debt to income ratio; credit score x dti; num late payments 30d
-APP800080,CUST102322,Business,2970000,60,High Risk,debt to income ratio; credit score x dti; loan term months
 APP801625,CUST102636,Business,4817000,60,High Risk,debt to income ratio; credit score x dti; requested amount
 APP805544,CUST100989,Personal,1428000,57,High Risk,debt to income ratio; credit score x dti; credit score
-APP801122,CUST101067,Personal,658000,57,High Risk,credit score x dti; debt to income ratio; credit score
 APP803669,CUST101536,Business,1234000,57,High Risk,debt to income ratio; credit score x dti; loan term months
 APP802538,CUST100895,Education,2076000,56,High Risk,credit score; repayment history score; num late payments 30d
+APP801122,CUST101067,Personal,658000,56,High Risk,credit score x dti; debt to income ratio; credit score
 APP802870,CUST101723,Home,2043000,56,High Risk,credit score x dti; debt to income ratio; credit score
 APP805916,CUST103596,Business,6818000,55,High Risk,debt to income ratio; credit score x dti; requested amount
 APP801124,CUST102984,Personal,1103000,55,High Risk,num defaults prior; credit score; has prior default
 APP801870,CUST102624,Business,1793000,54,High Risk,debt to income ratio; credit score x dti; num defaults prior
 APP804942,CUST103898,Personal,1428000,54,High Risk,debt to income ratio; credit score x dti; loan term months
-APP803504,CUST102777,Business,6622000,52,High Risk,debt to income ratio; credit score x dti; requested amount
+APP803504,CUST102777,Business,6622000,53,High Risk,debt to income ratio; credit score x dti; requested amount
 APP803815,CUST102169,Home,5165000,52,High Risk,debt to income ratio; credit score x dti; requested amount
 APP805169,CUST104167,Home,7644000,50,High Risk,debt to income ratio; credit score x dti; requested amount
 APP802149,CUST101405,Business,6376000,50,High Risk,debt to income ratio; credit score x dti; requested amount
@@ -76,19 +76,19 @@ APP806673,CUST103028,Education,940000,42,High Risk,debt to income ratio; credit 
 APP802598,CUST101117,Home,8685000,42,High Risk,debt to income ratio; requested amount; credit score x dti
 APP803023,CUST104972,Home,8142000,41,High Risk,debt to income ratio; requested amount; loan term months
 APP805997,CUST102281,Business,3857000,41,High Risk,debt to income ratio; credit score x dti; loan term months
+APP805322,CUST101738,Business,3591000,40,High Risk,debt to income ratio; credit score x dti; requested amount
 APP804725,CUST101776,Personal,1115000,40,High Risk,credit score; credit score x dti; debt to income ratio
+APP802088,CUST102883,Home,10054000,40,High Risk,debt to income ratio; requested amount; credit score x dti
 APP800477,CUST103082,Business,2005000,40,High Risk,credit score x dti; debt to income ratio; credit score
-APP806007,CUST102755,Business,4484000,39,High Risk,debt to income ratio; num defaults prior; credit score x dti
-APP805156,CUST100597,Personal,1308000,39,High Risk,num late payments 30d; credit score; repayment history score
 APP804065,CUST102846,Personal,1288000,39,High Risk,debt to income ratio; credit score x dti; loan term months
-APP805322,CUST101738,Business,3591000,39,High Risk,debt to income ratio; credit score x dti; requested amount
-APP802088,CUST102883,Home,10054000,39,High Risk,debt to income ratio; requested amount; credit score x dti
+APP805156,CUST100597,Personal,1308000,39,High Risk,num late payments 30d; credit score; repayment history score
+APP806007,CUST102755,Business,4484000,39,High Risk,debt to income ratio; num defaults prior; credit score x dti
 APP807254,CUST100639,Personal,817000,38,High Risk,debt to income ratio; credit score x dti; num late payments 30d
-APP801226,CUST102362,Personal,1497000,36,High Risk,num late payments 30d; credit score; credit score x dti
-APP801732,CUST102682,Auto,461000,35,High Risk,credit score; repayment history score; num late payments 30d
+APP801226,CUST102362,Personal,1497000,37,High Risk,num late payments 30d; credit score; credit score x dti
+APP805589,CUST104284,Auto,1858000,35,High Risk,credit score x dti; debt to income ratio; credit score
 APP806509,CUST104190,Gold,742000,35,High Risk,repayment history score; credit score; num late payments 30d
 APP804300,CUST104637,Business,2931000,35,High Risk,credit score x dti; debt to income ratio; credit score
-APP805589,CUST104284,Auto,1858000,34,High Risk,credit score x dti; debt to income ratio; credit score
+APP801732,CUST102682,Auto,461000,35,High Risk,credit score; repayment history score; num late payments 30d
 APP807381,CUST103867,Personal,371000,34,High Risk,credit score; num late payments 30d; credit score x dti
 APP806111,CUST104059,Education,754000,34,High Risk,credit score; loan term months; credit score x dti
 APP800602,CUST100470,Personal,314000,34,High Risk,num late payments 30d; credit score x dti; debt to income ratio
@@ -96,16 +96,16 @@ APP802166,CUST104351,Auto,1637000,34,High Risk,credit score; repayment history s
 APP803476,CUST104570,Personal,484000,33,High Risk,credit score; num late payments 30d; employment type Self-Employed
 APP806253,CUST103572,Auto,1619000,33,High Risk,debt to income ratio; credit score x dti; loan term months
 APP800589,CUST103833,Auto,1203000,32,High Risk,num late payments 30d; loan term months; credit score x dti
+APP803537,CUST102890,Personal,86000,32,High Risk,num late payments 30d; credit score; loan term months
+APP804509,CUST100748,Auto,734000,32,High Risk,num late payments 30d; credit score; interest rate
 APP805632,CUST104794,Personal,1241000,32,High Risk,credit score; credit score x dti; repayment history score
 APP804495,CUST103898,Auto,1731000,32,High Risk,debt to income ratio; credit score x dti; interest rate
-APP803537,CUST102890,Personal,86000,32,High Risk,num late payments 30d; credit score; loan term months
-APP803149,CUST104864,Business,6221000,31,High Risk,debt to income ratio; requested amount; credit score x dti
 APP805706,CUST101102,Auto,1093000,31,High Risk,debt to income ratio; loan term months; employment type Self-Employed
-APP804509,CUST100748,Auto,734000,31,High Risk,num late payments 30d; credit score; interest rate
-APP805618,CUST104709,Personal,726000,30,Medium Risk,credit score x dti; credit score; debt to income ratio
+APP803149,CUST104864,Business,6221000,31,High Risk,debt to income ratio; requested amount; credit score x dti
 APP806681,CUST102914,Personal,150000,30,Medium Risk,num late payments 30d; credit score; num open accounts
 APP802391,CUST101675,Personal,213000,29,Medium Risk,credit score; repayment history score; num late payments 30d
 APP804674,CUST104426,Personal,1220000,29,Medium Risk,num late payments 30d; debt to income ratio; credit score x dti
+APP805618,CUST104709,Personal,726000,29,Medium Risk,credit score x dti; credit score; debt to income ratio
 APP804131,CUST103804,Personal,412000,29,Medium Risk,credit score; repayment history score; annual income
 APP803591,CUST104159,Auto,2072000,29,Medium Risk,num late payments 30d; credit score; dependents
 APP801687,CUST101198,Personal,1046000,28,Medium Risk,credit score; num open accounts; credit score x dti
@@ -117,35 +117,35 @@ APP804426,CUST100492,Business,3797000,26,Medium Risk,debt to income ratio; credi
 APP800568,CUST100935,Personal,1020000,26,Medium Risk,credit score; total outstanding debt; repayment history score
 APP801187,CUST102045,Personal,320000,26,Medium Risk,loan term months; credit score; num credit inquiries 6m
 APP804743,CUST104434,Auto,340000,25,Medium Risk,credit score; num late payments 30d; applicant monthly income
-APP803357,CUST101979,Auto,1428000,25,Medium Risk,employment type Self-Employed; income stability; customer tenure years
+APP803357,CUST101979,Auto,1428000,25,Medium Risk,employment type Self-Employed; income stability; interest rate
 APP806715,CUST103713,Auto,1076000,24,Medium Risk,interest rate; applicant monthly income; annual income
 APP802083,CUST104682,Business,6191000,24,Medium Risk,requested amount; num late payments 30d; debt to income ratio
 APP801553,CUST104534,Home,4694000,23,Medium Risk,credit score; income stability; requested amount
 APP803186,CUST102633,Home,5521000,23,Medium Risk,debt to income ratio; requested amount; interest rate
-APP806299,CUST100993,Personal,473000,23,Medium Risk,credit score; debt to annual income; dependents
-APP801326,CUST101305,Auto,1715000,23,Medium Risk,debt to income ratio; loan term months; employment type Self-Employed
-APP800005,CUST100115,Gold,393000,22,Medium Risk,credit score; num late payments 30d; loan term months
+APP801326,CUST101305,Auto,1715000,23,Medium Risk,debt to income ratio; loan term months; oldest account age months
+APP800005,CUST100115,Gold,393000,23,Medium Risk,credit score; num late payments 30d; loan term months
+APP806299,CUST100993,Personal,473000,23,Medium Risk,credit score; debt to annual income; income stability
 APP800086,CUST101825,Personal,844000,22,Medium Risk,num late payments 30d; num open accounts; loan term months
 APP802446,CUST104784,Auto,1006000,22,Medium Risk,num late payments 30d; credit score; num open accounts
 APP803183,CUST101390,Home,11860000,21,Medium Risk,requested amount; debt to income ratio; interest rate
 APP802655,CUST100547,Personal,380000,21,Medium Risk,loan term months; employment type Self-Employed; income stability
-APP801657,CUST100276,Auto,371000,20,Low Risk,loan term months; interest rate; credit score
 APP805681,CUST104260,Personal,1280000,20,Low Risk,annual income; applicant monthly income; years at residence
-APP801678,CUST100248,Personal,846000,19,Low Risk,repayment history score; employment type Self-Employed; dependents
 APP804733,CUST102806,Auto,449000,19,Low Risk,interest rate; num open accounts; years at residence
-APP800560,CUST103499,Personal,669000,19,Low Risk,num defaults prior; has prior default; loan term months
 APP801302,CUST103961,Auto,2251000,19,Low Risk,debt to income ratio; loan term months; total outstanding debt
+APP800560,CUST103499,Personal,669000,19,Low Risk,num defaults prior; has prior default; loan term months
 APP802772,CUST104716,Gold,77000,19,Low Risk,num open accounts; dependents; credit score
-APP801435,CUST104280,Education,2429000,18,Low Risk,debt to income ratio; loan term months; years at residence
+APP801657,CUST100276,Auto,371000,19,Low Risk,loan term months; interest rate; credit score
 APP805311,CUST104672,Personal,1193000,18,Low Risk,debt to income ratio; loan term months; num late payments 30d
+APP801435,CUST104280,Education,2429000,18,Low Risk,debt to income ratio; loan term months; years at residence
+APP801678,CUST100248,Personal,846000,18,Low Risk,repayment history score; employment type Self-Employed; income stability
 APP803423,CUST101167,Personal,126000,18,Low Risk,credit score; num late payments 30d; total outstanding debt
 APP802890,CUST103264,Home,2017000,18,Low Risk,num credit inquiries 6m; interest rate; employment type Self-Employed
-APP803912,CUST100777,Personal,284000,17,Low Risk,annual income; applicant monthly income; age
+APP803912,CUST100777,Personal,284000,17,Low Risk,oldest account age months; annual income; applicant monthly income
 APP806510,CUST104078,Business,2134000,17,Low Risk,debt to income ratio; loan term months; residence type Family Owned
+APP804902,CUST101274,Home,1527000,17,Low Risk,employment type Self-Employed; credit score; interest rate
 APP803140,CUST104476,Home,5556000,17,Low Risk,requested amount; interest rate; credit score
-APP800416,CUST103202,Personal,94000,16,Low Risk,num open accounts; debt to annual income; num credit inquiries 6m
 APP804909,CUST101279,Personal,995000,16,Low Risk,num defaults prior; has prior default; employment type Self-Employed
-APP804902,CUST101274,Home,1527000,16,Low Risk,credit score; employment type Self-Employed; interest rate
+APP800416,CUST103202,Personal,94000,16,Low Risk,num open accounts; debt to annual income; num credit inquiries 6m
 APP803420,CUST102552,Auto,351000,15,Low Risk,txn inflow outflow ratio; debt to annual income; residence type Family Owned
 APP805807,CUST100055,Home,8384000,15,Low Risk,requested amount; interest rate; debt to income ratio
 APP804604,CUST104287,Auto,1402000,15,Low Risk,interest rate; credit score; num open accounts
@@ -153,22 +153,22 @@ APP802281,CUST101351,Business,515000,14,Low Risk,employment type Self-Employed; 
 APP800472,CUST101643,Home,6895000,14,Low Risk,requested amount; debt to income ratio; interest rate
 APP807162,CUST100684,Personal,376000,14,Low Risk,credit score; residence type Family Owned; credit utilization ratio
 APP805000,CUST101897,Personal,674000,13,Low Risk,num defaults prior; has prior default; income stability
-APP800807,CUST102982,Auto,765000,13,Low Risk,interest rate; dependents; years at residence
-APP804964,CUST102517,Auto,1615000,13,Low Risk,oldest account age months; age; txn total outflow
+APP800807,CUST102982,Auto,765000,13,Low Risk,interest rate; dependents; oldest account age months
+APP804964,CUST102517,Auto,1615000,12,Low Risk,oldest account age months; txn total outflow; thin credit file flag
 APP803113,CUST100801,Auto,750000,12,Low Risk,residence type Family Owned; years at residence; txn salary credits
-APP802844,CUST101887,Personal,1034000,11,Low Risk,age; oldest account age months; txn count
+APP802844,CUST101887,Personal,1034000,11,Low Risk,oldest account age months; txn count; education Graduate
 APP807166,CUST101049,Personal,112000,11,Low Risk,loan term months; customer tenure years; residence type Family Owned
 APP803005,CUST101217,Personal,489000,11,Low Risk,employment type Self-Employed; income stability; credit score
-APP806552,CUST103440,Personal,446000,11,Low Risk,num open accounts; dependents; income stability
-APP806920,CUST101894,Gold,207000,10,Low Risk,loan term months; employment type Self-Employed; dependents
+APP806552,CUST103440,Personal,446000,11,Low Risk,num open accounts; income stability; dependents
+APP806920,CUST101894,Gold,207000,10,Low Risk,loan term months; employment type Self-Employed; income stability
 APP804458,CUST100403,Personal,773000,10,Low Risk,loan term months; debt to income ratio; employment type Self-Employed
-APP806584,CUST104745,Personal,110000,10,Low Risk,loan term months; num open accounts; dependents
-APP806660,CUST101690,Education,1026000,10,Low Risk,oldest account age months; interest rate; age
+APP806584,CUST104745,Personal,110000,10,Low Risk,loan term months; num open accounts; income stability
+APP806660,CUST101690,Education,1026000,10,Low Risk,oldest account age months; interest rate; years at residence
 APP804541,CUST101494,Business,1797000,8,Low Risk,debt to income ratio; loan term months; dependents
-APP803621,CUST104788,Personal,682000,8,Low Risk,loan term months; age; income stability
+APP803621,CUST104788,Personal,682000,8,Low Risk,loan term months; oldest account age months; income stability
 APP802669,CUST101580,Personal,828000,8,Low Risk,num credit inquiries 6m; txn total outflow; txn inflow outflow ratio
 APP803331,CUST100945,Home,1564000,8,Low Risk,interest rate; num open accounts; years at residence
-APP800673,CUST103203,Auto,1466000,7,Low Risk,interest rate; income stability; num open accounts
-APP805910,CUST100346,Education,1881000,7,Low Risk,num open accounts; years at residence; interest rate
-APP805133,CUST100697,Home,2088000,5,Low Risk,loan term months; interest rate; total outstanding debt
+APP800673,CUST103203,Auto,1466000,7,Low Risk,interest rate; income stability; years at residence
+APP805910,CUST100346,Education,1881000,6,Low Risk,oldest account age months; num open accounts; years at residence
+APP805133,CUST100697,Home,2088000,5,Low Risk,loan term months; total outstanding debt; interest rate
 APP806335,CUST100151,Business,6134000,4,Low Risk,requested amount; num late payments 30d; total outstanding debt

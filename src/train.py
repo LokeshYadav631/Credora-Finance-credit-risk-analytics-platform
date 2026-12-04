@@ -225,6 +225,7 @@ def run_training(verbose=True):
     champion = res.cv_roc_auc.idxmax()
     res["champion"] = res.index == champion
     res.round(4).to_csv(C.REPORT_DIR / "model_comparison.csv")
+    log_to_mlflow(res, params, split="customer-grouped 80/20", n_train=len(tr), n_test=len(te))
 
     # Persist everything the downstream steps need
     joblib.dump(
@@ -247,6 +248,7 @@ def run_training(verbose=True):
         }
     ).to_csv(C.REPORT_DIR / "test_predictions.csv", index=False)
     temporal_res = run_temporal_validation(d=d, models=fitted, feats=feats, verbose=verbose)
+    ablation = run_age_ablation(d=d, pipe=fitted[champion], verbose=verbose)
     json.dump(
         {
             "champion": champion,
@@ -257,6 +259,8 @@ def run_training(verbose=True):
             "n_train": int(len(tr)),
             "n_test": int(len(te)),
             "temporal_validation_auc": temporal_res["temporal_test_roc_auc"].round(4).to_dict(),
+            "age_excluded_from_model": bool(C.EXCLUDE_AGE_FROM_MODEL),
+            "age_ablation_cv_auc": ablation.set_index("variant")["cv_roc_auc"].round(4).to_dict(),
         },
         open(C.REPORT_DIR / "training_summary.json", "w"),
         indent=2,
@@ -279,6 +283,62 @@ def run_training(verbose=True):
         yte=yte,
         cv=cv,
     )
+
+
+def log_to_mlflow(res, params, split, n_train, n_test):
+    """Log one MLflow run per model (parameters + metrics) when mlflow is installed; silently skip otherwise.
+    View with:  mlflow ui --backend-store-uri sqlite:///mlflow.db   (then open http://127.0.0.1:5000)"""
+    try:
+        import mlflow
+    except ImportError:
+        print("[mlflow] not installed - skipping experiment tracking (pip install mlflow to enable)")
+        return False
+    mlflow.set_tracking_uri("sqlite:///" + (C.ROOT / "mlflow.db").as_posix())
+    mlflow.set_experiment(C.MLFLOW_EXPERIMENT)
+    for name, row in res.iterrows():
+        with mlflow.start_run(run_name=name):
+            mlflow.set_tags({"split": split, "champion": bool(row["champion"]), "age_excluded": C.EXCLUDE_AGE_FROM_MODEL})
+            mlflow.log_params({k.replace("clf__", ""): v for k, v in params[name].items()})
+            mlflow.log_params({"n_train": n_train, "n_test": n_test, "seed": C.SEED})
+            mlflow.log_metrics(
+                {
+                    k.replace("@", "_at_").replace(".", "_"): float(v)
+                    for k, v in row.items()
+                    if k != "champion" and isinstance(v, (int, float, np.floating, np.integer))
+                }
+            )
+    print(f"[mlflow] logged {len(res)} runs to {C.ROOT / 'mlflow.db'} (experiment '{C.MLFLOW_EXPERIMENT}')")
+    return True
+
+
+def run_age_ablation(d=None, pipe=None, verbose=True):
+    """Fairness decision support: champion CV ROC-AUC with vs without `age` as an input (same CV folds)."""
+    if d is None:
+        d = disbursed_only(build_master())
+    if pipe is None:
+        bundle = joblib.load(C.MODEL_DIR / "all_models.pkl")
+        pipe = bundle["models"][bundle["champion"]]
+    tr, _ = grouped_split(d)
+    dtr = d.iloc[tr]
+    cv = StratifiedGroupKFold(n_splits=C.CV_FOLDS, shuffle=True, random_state=C.SEED)
+    rows = []
+    for variant, excl in (("with age", False), ("without age", True)):
+        nums, cats = model_columns(d, exclude_age=excl)
+        est = clone(pipe)
+        est.set_params(
+            prep__transformers=[(n, t, nums if n == "num" else cats) for n, t, _ in est.named_steps["prep"].transformers]
+        )
+        oof = cross_val_predict(est, dtr[nums + cats], dtr[TARGET], cv=cv, groups=dtr.customer_id, method="predict_proba")[
+            :, 1
+        ]
+        rows.append({"variant": variant, "n_features": len(nums + cats), "cv_roc_auc": roc_auc_score(dtr[TARGET], oof)})
+    out = pd.DataFrame(rows)
+    out["delta_vs_with_age"] = out.cv_roc_auc - out.cv_roc_auc.iloc[0]
+    out["decision"] = np.where(out.variant == "without age", "adopted" if C.EXCLUDE_AGE_FROM_MODEL else "not adopted", "")
+    out.round(4).to_csv(C.REPORT_DIR / "age_ablation.csv", index=False)
+    if verbose:
+        print("[age ablation]\n", out.round(4).to_string(index=False))
+    return out
 
 
 def run_temporal_validation(d=None, models=None, feats=None, cutoff_month="2024-01", verbose=True):

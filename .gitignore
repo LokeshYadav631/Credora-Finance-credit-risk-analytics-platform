@@ -11,6 +11,17 @@ __pycache__/
 outputs/credora_risk.db
 *.zip
 
+# Experiment tracking (local only; regenerate with run_pipeline.py)
+mlflow.db
+mlruns/
+
+# Power BI project local/cache files (keep the .pbip definition + .pbix)
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
+
+# Claude scratch exports
+Claude outputs/
+
 # IDE / OS
 .vscode/
 .DS_Store

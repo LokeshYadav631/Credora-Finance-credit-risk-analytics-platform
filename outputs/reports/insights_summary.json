@@ -4,7 +4,7 @@
     "low_max": 20,
     "medium_max": 30
   },
-  "approved_high_risk_pct": 23.6,
+  "approved_high_risk_pct": 23.7,
   "rejected_low_risk_pct_modelled": 9.1,
   "under_review_by_band": {
     "High Risk": {

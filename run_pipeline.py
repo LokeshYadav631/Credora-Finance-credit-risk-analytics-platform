@@ -10,7 +10,7 @@ import time
 import pandas as pd
 
 from src import config as C
-from src import data_load, eda, evaluate, insights, risk_score, train
+from src import data_load, eda, evaluate, insights, monitoring, powerbi_export, risk_score, train
 
 
 def step(name):
@@ -59,6 +59,11 @@ def main(skip_train=False):
 
     cust = pd.read_csv(C.DASH_DIR / "scored_customers.csv")
     charts.static_dashboard(apps, cust, C.FIG_DIR / "dashboard_static.png")
+    print(f"done in {time.time() - t:.1f}s")
+
+    t = step("8  Monitoring design (PSI) + Power BI star-schema export")
+    monitoring.run_monitoring_demo(save=True)
+    powerbi_export.export_powerbi(verbose=True)
     print(f"done in {time.time() - t:.1f}s\n\nAll outputs in {C.OUT_DIR}\nDashboard:  streamlit run dashboard/app.py")
 
 

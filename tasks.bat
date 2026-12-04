@@ -11,6 +11,8 @@ if "%1"=="lint" goto lint
 if "%1"=="dashboard" goto dashboard
 if "%1"=="api" goto api
 if "%1"=="monitor" goto monitor
+if "%1"=="powerbi" goto powerbi
+if "%1"=="mlflow" goto mlflow
 goto help
 
 :run
@@ -27,7 +29,7 @@ goto :eof
 
 :lint
 %PY% -m ruff check .
-%PY% -m black --check src dashboard tests
+%PY% -m black --check src dashboard tests run_pipeline.py
 goto :eof
 
 :dashboard
@@ -42,5 +44,13 @@ goto :eof
 %PY% -m src.monitoring
 goto :eof
 
+:powerbi
+%PY% -m src.powerbi_export
+goto :eof
+
+:mlflow
+venv\Scripts\mlflow.exe ui --backend-store-uri sqlite:///mlflow.db
+goto :eof
+
 :help
-echo Usage: tasks.bat [run^|skip-train^|test^|lint^|dashboard^|api^|monitor]
+echo Usage: tasks.bat [run^|skip-train^|test^|lint^|dashboard^|api^|monitor^|powerbi^|mlflow]

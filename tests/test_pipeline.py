@@ -126,3 +126,25 @@ def test_monitoring_psi_demo():
     assert not psi_tbl.empty
     assert (psi_tbl["psi"] >= 0).all()
     assert compute_psi(pd.Series([1, 2, 3, 4, 5]), pd.Series([1, 2, 3, 4, 5])) < 0.01
+
+
+def test_age_excluded_from_model_inputs_when_configured():
+    master = build_master()
+    nums, cats = model_columns(master)
+    if C.EXCLUDE_AGE_FROM_MODEL:
+        assert "age" not in nums + cats
+    nums_with_age, _ = model_columns(master, exclude_age=False)
+    assert "age" in nums_with_age
+
+
+def test_powerbi_export_has_no_contact_pii_and_consistent_keys():
+    from src.powerbi_export import export_powerbi
+
+    t = export_powerbi(verbose=False)
+    forbidden = {"first_name", "last_name", "email", "phone", "date_of_birth"}
+    for name, df in t.items():
+        assert forbidden.isdisjoint(df.columns), f"PII column in {name}"
+    assert len(t["fact_applications"]) == 7500 and t["fact_applications"]["application_id"].is_unique
+    assert len(t["dim_customer"]) == 5000 and t["dim_customer"]["customer_id"].is_unique
+    assert set(t["fact_applications"]["customer_id"]).issubset(set(t["dim_customer"]["customer_id"]))
+    assert set(t["customer_drivers"]["customer_id"]).issubset(set(t["dim_customer"]["customer_id"]))
