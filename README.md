@@ -1,7 +1,10 @@
 # Credora Finance - Credit Risk & Loan Approval Analytics Platform
 
 [![CI](https://github.com/LokeshYadav631/Credora-Finance-credit-risk-analytics-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/LokeshYadav631/Credora-Finance-credit-risk-analytics-platform/actions/workflows/ci.yml)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://credora-risk-platform.streamlit.app/)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue) ![XGBoost](https://img.shields.io/badge/model-XGBoost%20%7C%20LogReg-orange) ![Power BI](https://img.shields.io/badge/dashboard-Power%20BI%20%2B%20Streamlit-yellow)
+
+**Live App:** [https://credora-risk-platform.streamlit.app/](https://credora-risk-platform.streamlit.app/) (deployed on Streamlit Community Cloud from `dashboard/app.py`)
 
 **Problem statement.** Credora Finance approves loans from four disconnected sources: customer profiles, credit-bureau history, loan applications and bank transactions. Underwriters have no single view of risk and no consistent way to rank applicants. This project joins those sources into one relational database, engineers 26 affordability and behaviour features, and trains and compares Logistic Regression, Decision Tree, Random Forest and XGBoost under leakage-free customer-grouped and out-of-time validation. Calibrated default probabilities are converted into a **0-100 risk score** with **Low / Medium / High** bands. The results are served through a **5-page Power BI report**, a **Streamlit app** (portfolio view plus "score a new applicant"), and a **FastAPI `/score` endpoint**. Scores support underwriters and never auto-reject.
 
@@ -17,6 +20,16 @@ flowchart LR
     E --> G["Streamlit app<br/>+ FastAPI /score"]
     E --> H["SHAP, fairness audit,<br/>profit cut-off, PSI"]
 ```
+
+## Live interactive app (Streamlit Community Cloud)
+
+Try the deployed dashboard directly at **[https://credora-risk-platform.streamlit.app/](https://credora-risk-platform.streamlit.app/)** (`dashboard/app.py`):
+
+* **Portfolio Overview:** 6 portfolio KPIs, 8 interactive charts (approval trend, default rate by loan type, risk distribution, bureau score trend, geography, monthly applications, approval vs rejection), sidebar filters (loan type, state, risk category, month), and downloadable high-risk watchlist CSV (no PII).
+* **Score a New Applicant:** Enter applicant income, bureau score, credit utilisation, late payments, loan type, requested amount, and term to compute DTI and derived ratios, score against `models/default_model.pkl`, and view the **0–100 risk score**, **Low / Medium / High** band, top 3 risk drivers, and plain-language underwriter recommendation (decision support only; never auto-rejects).
+* **Monitoring Design (PSI):** Simulated Population Stability Index drift check comparing the training window (`2022-07`–`2023-12`) against the newest 6 months (`2024-01`–`2024-06`).
+
+![Streamlit portfolio preview](outputs/figures/dashboard_static.png)
 
 ## Power BI dashboard (business view)
 
